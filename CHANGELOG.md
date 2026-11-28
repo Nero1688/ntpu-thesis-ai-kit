@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v1.1（2026-11-28）
+
+- 新增 `課堂資料/課堂提示卡.md` 與 `.pdf`：課堂投影片上的指令與提示，以及講者的十個常用指令（研究生版）。README 加入口。
+
 ## v1.0（2026-11-28）
 - 首版：13 支論文技能（原樣取自 claude-academic-skills v0.17.0）加 1 支新寫的導覽技能 thesis-kit-guide，共 14 支。
 - 簡報技能採 academic-deck-animator（口試與研討會簡報，可產出含動畫的原生 PPTX 或 HTML 簡報）。
