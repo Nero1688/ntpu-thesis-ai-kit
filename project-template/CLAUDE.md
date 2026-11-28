@@ -32,5 +32,11 @@
 - `AI使用紀錄.md`：AI 使用紀錄表
 - 要修改既有檔案前先備份，備份檔名加 `.bak-日期`。
 
+## 技能調度
+- 論文相關需求、我沒有點名技能時，先依 thesis-kit-guide 判斷要用哪一支、照什麼順序，再開始做。
+- 我點名某支技能時，直接用那支，不必經過 thesis-kit-guide。
+- 每支技能做完，告訴我下一棒是哪一支、要帶哪些檔案過去。
+- 本工具包沒收的技能不要假裝能呼叫；說明完整版在公開庫 github.com/Nero1688/claude-academic-skills，並給我可以直接貼給 AI 的替代提示。
+
 ## 可用技能
-thesis-kit-guide、research-method-selector、literature-matrix-builder、citation-verifier、bilingual-paper-reader、research-framework-figure、survey-research-architect、interview-method-designer、r-spss-syntax-architect、academic-journal-polisher、thesis-consistency-audit、defense-qa-coach、academic-deck-animator、journal-submission-scout。不知道從哪裡開始，就說「請用 thesis-kit-guide 帶我開始」。
+thesis-kit-guide、research-method-selector、literature-matrix-builder、citation-verifier、bilingual-paper-reader、research-framework-figure、survey-research-architect、interview-method-designer、r-spss-syntax-architect、academic-journal-polisher、thesis-consistency-audit、defense-qa-coach、academic-deck-animator、journal-submission-scout。不知道從哪裡開始，就說「請用 thesis-kit-guide 帶我開始」；也可以不講技能名稱，直接說你卡在哪裡。
