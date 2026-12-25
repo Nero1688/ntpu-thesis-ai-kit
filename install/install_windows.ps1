@@ -2,7 +2,8 @@
 # 用途：把 skills 資料夾下的 14 支技能複製到
 #   <TargetRoot>\.claude\skills   （Claude Code 個人技能目錄）
 #   <TargetRoot>\.agents\skills   （Codex 個人技能目錄）
-# 若目標已有同名資料夾，會先改名為「名稱.bak-yyyyMMdd」再複製。
+# 若目標已有同名資料夾，會先移到技能目錄旁的 skills-backup（名稱.bak-yyyyMMdd）再複製。
+# 備份不放在技能目錄裡，避免舊版被當成另一支同名技能載入。
 # 不需要系統管理員權限、不修改系統設定、不下載任何東西。
 #
 # 用法：
@@ -54,17 +55,19 @@ foreach ($t in $targets) {
         if ($DryRun) { Write-Host '  將建立目標目錄' }
         else { New-Item -ItemType Directory -Path $t.Path -Force | Out-Null }
     }
+    $bakRoot = Join-Path (Split-Path -Parent $t.Path) 'skills-backup'
     foreach ($n in $skillNames) {
         $src = Join-Path $skillsSrc $n
         $dst = Join-Path $t.Path $n
         if (Test-Path -LiteralPath $dst) {
-            $bak = "$dst.bak-$stamp"
+            $bak = Join-Path $bakRoot "$n.bak-$stamp"
             $i = 2
-            while (Test-Path -LiteralPath $bak) { $bak = "$dst.bak-$stamp-$i"; $i++ }
-            if ($DryRun) { Write-Host ("  將舊版改名：{0} -> {1}" -f $n, (Split-Path -Leaf $bak)) }
+            while (Test-Path -LiteralPath $bak) { $bak = Join-Path $bakRoot "$n.bak-$stamp-$i"; $i++ }
+            if ($DryRun) { Write-Host ("  將舊版移到備份資料夾：{0} -> {1}" -f $n, $bak) }
             else {
-                Rename-Item -LiteralPath $dst -NewName (Split-Path -Leaf $bak)
-                Write-Host ("  已備份舊版：{0} -> {1}" -f $n, (Split-Path -Leaf $bak))
+                New-Item -ItemType Directory -Path $bakRoot -Force | Out-Null
+                Move-Item -LiteralPath $dst -Destination $bak
+                Write-Host ("  已備份舊版：{0} -> {1}" -f $n, $bak)
             }
             $backedUp++
         }

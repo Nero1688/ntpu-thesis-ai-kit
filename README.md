@@ -1,20 +1,47 @@
 # 北大企管論文 AI 工具包（ntpu-thesis-ai-kit）
 
-給國立臺北大學企業管理學系 eMBA 與博士班的論文用 AI 技能包。13 支論文技能加 1 支導覽技能（共 14 支）放在 `skills/`，同一份資料夾可以給 Claude Code 與 Codex 使用，依論文流程排列：選題、建文獻、讀文獻、研究方法與分析、完成論文到口試。
+一套裝進 Claude Code 或 Codex 的論文技能包：13 支論文技能，加 1 支帶路的導覽技能 thesis-kit-guide。從選題、建文獻、讀文獻、研究方法與分析，到完成論文與口試，你用平常說話的方式講卡在哪裡，它告訴你該用哪一支。AI 不代寫論文，文獻與數字仍要你自己回原文核對。
 
-適合對象：正在寫論文的 eMBA 碩士生與博士生，不需要自己寫程式，但部分技能的腳本要有 Python（見下一節）。裝完當晚就能用，課後寫論文可以繼續用。
+**適合誰**：正在寫論文的國立臺北大學企業管理學系 eMBA 碩士生與博士生。不需要會寫程式。
 
-課程資訊：115 年 12 月 4 日（2026-12-04），國立臺北大學企業管理學系 eMBA。
+**事前準備**：已安裝 Claude Code 或 Codex（見下方「需要什麼」）。
 
-課堂提示卡：[課堂資料/課堂提示卡.md](課堂資料/課堂提示卡.md)（可直接複製；可列印版 [課堂提示卡.pdf](課堂資料/課堂提示卡.pdf)）。第一部分是課堂投影片上要複製的指令與提示，第二部分是寫論文與投稿最常用的十個指令，第三部分是七個完整任務指令（設定記憶與多台電腦同步、論文查證與排版、專題擴寫、簡報、交接、補技能與資安掃描、做自己的技能）。
+## 三步裝好
 
-版本：v1.2（2026-11-28）
+1. **下載**：在本頁按綠色的「Code」按鈕，再按「Download ZIP」，解壓縮（資料夾名稱可能多出 -main，不影響使用）。
+2. **安裝**（Windows）：打開解壓縮後、看得到 `install` 與 `skills` 的那一層資料夾，在空白處按右鍵選「在終端機中開啟」，貼上第一行試跑（只列出會做什麼，不改任何檔案），確認無誤再貼第二行。
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install\install_windows.ps1 -DryRun
+   powershell -ExecutionPolicy Bypass -File .\install\install_windows.ps1
+   ```
+
+   macOS 沒有安裝腳本，請照 [手動安裝說明](install/手動安裝說明.md) 貼上指令。
+3. **重開**：完全關閉並重新開啟 Claude Code 或 Codex。
+
+## 裝完先打哪一句
+
+```text
+請用 thesis-kit-guide 帶我開始
+```
+
+也可以直接說狀況，例如「我文獻太亂」「口試前想被問一輪」。
+
+---
+
+安裝腳本會把技能複製到 `%USERPROFILE%\.claude\skills`（Claude Code）與 `%USERPROFILE%\.agents\skills`（Codex）。如果已有同名技能，舊版會移到旁邊的 `skills-backup` 資料夾（名稱加上日期），不會直接覆蓋；要換回舊版，先把 `skills` 裡的新版資料夾移走，再把備份搬回 `skills`，並把名稱後面的 `.bak-日期`（可能還帶 `-2` 之類的序號）整段刪掉。用 v1.4（含）以前的腳本重複安裝過的人，`skills` 資料夾裡可能留有名稱含 `.bak-` 的資料夾，請搬出去或刪除，避免同名技能重複。腳本不改系統設定、不下載任何東西。
+
+版本：v1.5（2026-12-25）
+
+本包為 115 年 12 月 4 日（2026-12-04）國立臺北大學企業管理學系 eMBA 課程製作，課後可繼續使用。
+
+課堂提示卡：[課堂資料/課堂提示卡.md](課堂資料/課堂提示卡.md)（可直接複製；另有 [PDF 版](課堂資料/課堂提示卡.pdf)）。第一部分是課堂投影片上要複製的指令與提示，第二部分是寫論文與投稿最常用的十個指令，第三部分是七個完整任務指令（設定記憶與多台電腦同步、論文查證與排版、專題擴寫、簡報、交接、補技能與資安掃描、做自己的技能）。
 
 ## 需要什麼
 
-- Claude Pro 以上方案。Claude Code 不含於免費方案。
-- 也可以裝進 Codex，技能資料夾格式相同，安裝腳本會同時處理兩邊。
-- Windows 11 內建的 PowerShell 5.1 即可，不需要系統管理員權限。
+- 用 Claude Code：需要 Claude 的付費方案（Pro、Max、Ultra、Team 或 Enterprise）或 Anthropic Console 帳號，免費方案不含 Claude Code。安裝方式見官方頁面 https://code.claude.com/docs/en/setup 。
+- 用 Codex：需要可使用 Codex 的 ChatGPT 帳號，方案與額度以官方說明為準。技能資料夾格式相同，安裝腳本會同時處理兩邊。
+- Windows 使用內建的 PowerShell 5.1 即可，不需要系統管理員權限。
 - Python 3 與少數套件（只有部分技能的腳本需要，依各技能 SKILL.md 與 scripts 內說明整理如下）：
 
 | 技能 | 需要的套件（pip install） | 用在哪裡 |
@@ -27,19 +54,7 @@
 | thesis-consistency-audit | python-docx | 對論文 .docx 做機械對帳與雙盲匿名稽核 |
 | academic-deck-animator | 原生 PPTX 引擎要 python-pptx；HTML 引擎只用標準庫，不需套件 | 產出含動畫的口試與研討會簡報 |
 
-  沒有 Python 也能用的部分：research-method-selector、citation-verifier、academic-journal-polisher、defense-qa-coach、interview-method-designer 與 thesis-kit-guide 沒有腳本，直接對話即可；其餘技能的對話與檢查流程照常可用，只有上表的腳本功能要等 Python 備好。r-spss-syntax-architect 產出的是 R 或 SPSS 語法，要跑它們需另有 R 或 SPSS。Claude Code 可在你同意後代為安裝 Python 套件（推測：未在乾淨的 Windows 帳號驗證）；課前沒裝好，也可以在課堂上看講者示範。
-- Claude Code 本身的安裝方式見官方頁面 https://code.claude.com/docs/en/setup 。
-
-## 三步驟安裝
-
-1. 下載 ZIP 並解壓縮：到 https://github.com/Nero1688/ntpu-thesis-ai-kit ，按綠色的「Code」按鈕，再按「Download ZIP」；解壓縮後資料夾名稱可能多出 -main，不影響使用。
-2. 開啟 PowerShell，進到解壓縮後的資料夾，先試跑，只列出會做什麼，不會改任何檔案：
-   `powershell -ExecutionPolicy Bypass -File .\install\install_windows.ps1 -DryRun`
-   確認無誤後，去掉 `-DryRun` 再執行一次：
-   `powershell -ExecutionPolicy Bypass -File .\install\install_windows.ps1`
-3. 關閉並重新開啟 Claude Code 或 Codex，輸入：「請用 thesis-kit-guide 帶我開始」。
-
-腳本會把技能複製到 `%USERPROFILE%\.claude\skills`（Claude Code）與 `%USERPROFILE%\.agents\skills`（Codex）；已有同名技能時，舊版會先改名為「名稱.bak-日期」。腳本不改系統設定、不下載任何東西。確認技能可用後，可以把 skills 目錄裡的 .bak 備份資料夾刪掉，避免同名技能重複。macOS 或不想用腳本，請看 `install\手動安裝說明.md`。
+  沒有 Python 也能用的部分：research-method-selector、citation-verifier、academic-journal-polisher、defense-qa-coach、interview-method-designer 與 thesis-kit-guide 沒有腳本，直接對話即可；其餘技能的對話與檢查流程照常可用，只有上表的腳本功能要等 Python 備好。r-spss-syntax-architect 產出的是 R 或 SPSS 語法，要跑它們需另有 R 或 SPSS。Claude Code 可在你同意後代為安裝 Python 套件（這項做法尚未在全新的 Windows 帳號上驗證）；課前沒裝好，也可以在課堂上看講者示範。
 
 ## 14 支技能一覽（13 支論文技能加 1 支導覽）
 
@@ -83,7 +98,7 @@
 
 ## 被提到但本包沒收的技能
 
-本包 13 支論文技能的說明文字中，有些地方會提到本包沒收的技能。遇到時，AI 會提到這些名稱，但本包不能呼叫它們。經腳本掃描，名稱如下：
+本包 13 支論文技能的說明文字中，有些地方會提到本包沒收的技能。遇到時，AI 會提到這些名稱，但本包不能呼叫它們。經腳本掃描，共 20 個名稱：
 
 academic-pptx、academic-slides、management-figure、q1-journal-reviewer、qualitative-thematic-coder、causal-inference-architect、ob-hrm-scale-adaptor、research-orchestrator、experiment-design-architect、tej-data-scout、tej-data-wrangler、tej-variable-mapper、q1-journal-polisher、text-analytics-architect、global-opendata-scout、public-disclosure-scout、response-letter-craftsman、reproducibility-architect、qual-exam-coach、phd-researcher。
 
@@ -93,7 +108,7 @@ academic-pptx、academic-slides、management-figure、q1-journal-reviewer、qual
 
 ## 來源與授權
 
-- 13 支論文技能（research-method-selector、literature-matrix-builder、citation-verifier、bilingual-paper-reader、research-framework-figure、survey-research-architect、r-spss-syntax-architect、academic-journal-polisher、thesis-consistency-audit、defense-qa-coach、academic-deck-animator、interview-method-designer、journal-submission-scout）原樣取自 https://github.com/Nero1688/claude-academic-skills （v0.17.0），本包未修改其內容。
+- 13 支論文技能（research-method-selector、literature-matrix-builder、citation-verifier、bilingual-paper-reader、research-framework-figure、survey-research-architect、r-spss-syntax-architect、academic-journal-polisher、thesis-consistency-audit、defense-qa-coach、academic-deck-animator、interview-method-designer、journal-submission-scout）原樣取自 https://github.com/Nero1688/claude-academic-skills （v0.18.0），本包未修改其內容。
 - thesis-kit-guide 與 project-template 為本包新寫。
 - 授權：本包以 MIT 授權釋出（見 `LICENSE`），例外是 thesis-consistency-audit，它改作自他人專案，採 CC BY-NC-SA 4.0（姓名標示、非商業、相同方式分享），請見該技能資料夾內的 ATTRIBUTION.md 與 `NOTICE.md`。各技能的來源與授權對照見 `NOTICE.md`。
 - 作者：林義棠

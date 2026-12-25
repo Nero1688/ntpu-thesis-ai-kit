@@ -1,6 +1,6 @@
 # 路由表：使用者的話對到哪支技能
 
-用法：從使用者的話找最貼近的一列，選該列的主技能；同一句話對到兩列時，看 SKILL.md 第四節的劃界規則。「依據」欄指向該技能 SKILL.md 的行號（以 v1.2 收錄時的檔案為準），路由時只能講該段寫到的能力。「可能的下一棒」寫「本包沒收」的，照 SKILL.md 第五節處理。
+用法：從使用者的話找最貼近的一列，選該列的主技能；同一句話對到兩列時，看 SKILL.md 第四節的劃界規則。「依據」欄指向該技能 SKILL.md 的行號（以本包 v1.5 收錄的檔案為準），路由時只能講該段寫到的能力。「可能的下一棒」寫「本包沒收」的，照 SKILL.md 第五節處理。
 
 使用者已經點名本包技能時，不查這張表，直接交給那支。
 
@@ -11,13 +11,13 @@
 | R01 | 「題目還沒定」「不知道要研究什麼」「老師叫我自己想題目」「想研究公司裡的一個現象，但不知道從哪下手」「給我一個方向」 | research-method-selector | literature-matrix-builder（先依第一週清單找文獻建庫） | research-method-selector/SKILL.md 第 3 行（小白引導模式）、第 15–31 行 Step 0 |
 | R02 | 「量化還是質化」「該發問卷還是做訪談」「適合做實驗嗎」「老師說我的方法跟問題不搭」 | research-method-selector | 問卷 survey-research-architect；訪談 interview-method-designer；實驗本包沒收 | research-method-selector/SKILL.md 第 33–44 行 Step 1、第 63–66 行技能呼叫鏈 |
 | R03 | 「題目有了，想知道這個方法從設計到投稿每一站要做什麼」「頂刊這類研究怎麼做」「這個題目大概能投到什麼等級」「想做混合方法，怎麼設計」 | research-method-selector | 依選定方法交 survey-research-architect、interview-method-designer 或 r-spss-syntax-architect | research-method-selector/SKILL.md 第 56–67 行 Step 3、第 71–72 行紅線 2 |
-| R04 | 「文獻太亂」「讀了一堆論文記不住誰說了什麼」「老師要我交文獻整理表」「口試要附文獻比較表」「讀書筆記想整理成一張表」 | literature-matrix-builder | bilingual-paper-reader（細讀待補清單的論文）；citation-verifier（投稿前） | literature-matrix-builder/SKILL.md 第 3 行、第 96–99 行 Step 5 |
-| R05 | 「一堆 PDF 想建成文獻庫」「幫我從 PDF 抓 DOI」「產生 APA 參考文獻」「Zotero 裡的文獻想整理成 Excel」 | literature-matrix-builder | 填綜整欄（使用者自己讀完填） | literature-matrix-builder/SKILL.md 第 57–83 行 Step 0 到 Step 2 |
-| R06 | 「我引用的論文會不會已經被撤稿」「建文獻時順便查撤稿」「這篇是不是被撤了」 | literature-matrix-builder | citation-verifier | literature-matrix-builder/SKILL.md 第 35–40 行原則 2 |
-| R07 | 「寫文獻回顧前想先把文獻排開來比」「依理論、方法、變數、發現排成一張表」「哪幾篇還沒整理完」 | literature-matrix-builder | 使用者自己寫文獻回顧；citation-verifier | literature-matrix-builder/SKILL.md 第 85–94 行 Step 3 與 Step 4、第 32–34 行原則 1（綜整欄不代填） |
+| R04 | 「文獻太亂」「讀了一堆論文記不住誰說了什麼」「老師要我交文獻整理表」「口試要附文獻比較表」「讀書筆記想整理成一張表」 | literature-matrix-builder | bilingual-paper-reader（細讀待補清單的論文）；citation-verifier（投稿前） | literature-matrix-builder/SKILL.md 第 3 行、第 132–136 行 Step 5 |
+| R05 | 「一堆 PDF 想建成文獻庫」「幫我從 PDF 抓 DOI」「產生 APA 參考文獻」「Zotero 裡的文獻想整理成 Excel」 | literature-matrix-builder | 填綜整欄（使用者自己讀完填） | literature-matrix-builder/SKILL.md 第 59–96 行 Step 0 到 Step 2 |
+| R06 | 「我引用的論文會不會已經被撤稿」「建文獻時順便查撤稿」「這篇是不是被撤了」 | literature-matrix-builder | citation-verifier | literature-matrix-builder/SKILL.md 第 35–42 行原則 2 |
+| R07 | 「寫文獻回顧前想先把文獻排開來比」「依理論、方法、變數、發現排成一張表」「哪幾篇還沒整理完」 | literature-matrix-builder | 使用者自己寫文獻回顧；citation-verifier | literature-matrix-builder/SKILL.md 第 98–130 行 Step 3 與 Step 4、第 32–34 行原則 1（綜整欄不代填） |
 | R08 | 「內文引用跟參考文獻對不起來」「有沒有引了沒列、列了沒引的」「參考文獻清單幫我對帳」「孤兒引用」 | citation-verifier | thesis-consistency-audit（量化論文全文對帳） | citation-verifier/SKILL.md 第 17–22 行階段一 |
 | R09 | 「APA 格式幫我檢查」「參考文獻格式對不對」「et al. 什麼時候用」「DOI 要怎麼寫」 | citation-verifier | thesis-consistency-audit | citation-verifier/SKILL.md 第 24–30 行階段二 |
-| R10 | 「怕 AI 給我假文獻」「這幾筆文獻看起來怪怪的」「作者和期刊好像對不上」「DOI 格式對嗎」「AI 給的參考文獻幫我確認每一筆是不是真的存在」 | citation-verifier | 疑似項的 DOI 交 literature-matrix-builder 查 CrossRef 取回書目（查無就是查無，其 SKILL.md 第 41–42 行）；沒有 DOI 的自己回原文核對；上網查真偽的 check-citations 本包沒收，只補一句 | citation-verifier/SKILL.md 第 32–41 行階段三、第 78–79 行（無網不得宣稱已查證） |
+| R10 | 「怕 AI 給我假文獻」「這幾筆文獻看起來怪怪的」「作者和期刊好像對不上」「DOI 格式對嗎」「AI 給的參考文獻幫我確認每一筆是不是真的存在」 | citation-verifier | 疑似項的 DOI 交 literature-matrix-builder 查 CrossRef 取回書目（查無就是查無，其 SKILL.md 第 43–44 行）；沒有 DOI 的自己回原文核對；上網查真偽的 check-citations 本包沒收，只補一句 | citation-verifier/SKILL.md 第 32–41 行階段三、第 78–79 行（無網不得宣稱已查證） |
 | R11 | 「英文論文讀不懂」「想中英對照讀」「這篇到底在講什麼」「幫我逐段翻譯」「讀不完」 | bilingual-paper-reader | literature-matrix-builder（判斷回填綜整欄） | bilingual-paper-reader/SKILL.md 第 3 行、第 33–34 行 |
 | R12 | 「想邊讀邊畫重點、留讀書筆記」「想快速知道這篇的貢獻和弱點」「課堂要導讀一篇英文論文，先幫我讀懂」 | bilingual-paper-reader | literature-matrix-builder | bilingual-paper-reader/SKILL.md 第 66–79 行 Step 4 與 Step 5 |
 | R13 | 「第三章要畫研究架構圖」「把假說畫成圖」「中介、調節的模型圖」「H1 到 H4 畫成一張圖」「控制變數框怎麼畫」 | research-framework-figure | r-spss-syntax-architect（寫語法）；academic-deck-animator（口試逐步揭示） | research-framework-figure/SKILL.md 第 3 行、第 54–70 行 Step 1 |
@@ -34,8 +34,8 @@
 | R24 | 「調節效果怎麼跑」「中介要用 bootstrap」「倒 U 怎麼檢定」「交乘項要不要中心化」 | r-spss-syntax-architect | thesis-consistency-audit；結果圖本包沒收（management-figure） | r-spss-syntax-architect/SKILL.md 第 24–34 行 Step 1 |
 | R25 | 「問卷回收了要跑 SEM」「SmartPLS」「PLS-SEM」「HTMT」「lavaan」 | r-spss-syntax-architect | thesis-consistency-audit | r-spss-syntax-architect/SKILL.md 第 3 行、第 79 行（SEM 第四軌） |
 | R26 | 「迴歸表怎麼直接輸出到 Word」「怕抄錯數字」「跑完怎麼對到論文的表」「共線性太高怎麼辦」 | r-spss-syntax-architect | thesis-consistency-audit | r-spss-syntax-architect/SKILL.md 第 36–42 行 Step 2、第 50–56 行 Step 4、第 81 行 |
-| R27 | 「我寫的中文被老師說很像 AI」「幫我潤飾第二章」「句子不通順」「口語太多，想改成學術中文」 | academic-journal-polisher | thesis-consistency-audit（量化論文） | academic-journal-polisher/SKILL.md 第 3 行、第 31–46 行階段二 |
-| R28 | 「老師說我的論文很空」「論證沒力」「緒論抓不到重點」「貢獻寫不出來」 | academic-journal-polisher | 使用者自己補內容（需作者補的只標示） | academic-journal-polisher/SKILL.md 第 15–24 行階段零、第 51–69 行階段四 |
+| R27 | 「我寫的中文被老師說很像 AI」「幫我潤飾第二章」「句子不通順」「口語太多，想改成學術中文」 | academic-journal-polisher | thesis-consistency-audit（量化論文） | academic-journal-polisher/SKILL.md 第 3 行、第 30–45 行階段二 |
+| R28 | 「老師說我的論文很空」「論證沒力」「緒論抓不到重點」「貢獻寫不出來」 | academic-journal-polisher | 使用者自己補內容（需作者補的只標示） | academic-journal-polisher/SKILL.md 第 15–23 行階段零、第 50–68 行階段四 |
 | R29 | 「表格數字前後對不上」「樣本數到底是多少」「假說和結果有沒有寫錯」「口試前全文幫我檢查一遍」 | thesis-consistency-audit | citation-verifier；defense-qa-coach | thesis-consistency-audit/SKILL.md 第 3 行、第 38–57 行階段二 |
 | R30 | 「要投雙盲期刊」「Word 檔裡有我的名字怎麼清」「檔案匿名化」「追蹤修訂有我的名字」 | thesis-consistency-audit | journal-submission-scout | thesis-consistency-audit/SKILL.md 第 21–36 行階段一之二 |
 | R31 | 「口試前想被電一下」「委員會問什麼」「模擬口試」「怕被問倒」「前三章口試」 | defense-qa-coach | academic-deck-animator（簡報要配合修改時） | defense-qa-coach/SKILL.md 第 3 行、第 15–39 行三種模式 |
@@ -73,11 +73,11 @@
 | 「簡報要講什麼、怎麼排」「口試簡報大綱幫我規劃」 | academic-pptx | 大綱定稿後交 academic-deck-animator（其 SKILL.md 第 32–35 行） |
 | 「Beamer 風、有數學式的靜態網頁簡報」 | academic-slides | 無 |
 | 「研討會海報」 | academic-poster | research-framework-figure 可出海報版架構圖（其 SKILL.md 第 18–19 行） |
-| 「系統性回顧、PRISMA 方法、後設分析」「正式找研究缺口」「拆解一篇論文的方法」 | phd-researcher | literature-matrix-builder 建矩陣後縱讀找模式（其 references/matrix-columns.md 第 72–80 行）；research-framework-figure 畫 PRISMA 流程圖 |
+| 「系統性回顧、PRISMA 方法、後設分析」「正式找研究缺口」「拆解一篇論文的方法」 | phd-researcher | literature-matrix-builder 建矩陣後縱讀找模式（其 references/matrix-columns.md 第 88–97 行）；research-framework-figure 畫 PRISMA 流程圖 |
 | 「資格考筆試怎麼準備」「考古題、申論」 | qual-exam-coach | 資格考若是前三章口試，交 defense-qa-coach（其 SKILL.md 第 3 行） |
 | 「修業期限、什麼時候要考資格考」 | phd-milestone-tracker | 無 |
 | 「國科會計畫書」 | nstc-grant-writer | 無 |
-| 「幫我上網確認這些文獻真的存在」（本包先走 R10，這列只用來補一句沒收說明） | check-citations（不在公開庫，需到它自己的上游專案取得並確認授權） | citation-verifier 標疑似；literature-matrix-builder 建檔時用 DOI 查 CrossRef 取回書目，查無就回報查無（其 SKILL.md 第 41–42 行）；最後自己用 DOI 回原文核對 |
+| 「幫我上網確認這些文獻真的存在」（本包先走 R10，這列只用來補一句沒收說明） | check-citations（不在公開庫，需到它自己的上游專案取得並確認授權） | citation-verifier 標疑似；literature-matrix-builder 建檔時用 DOI 查 CrossRef 取回書目，查無就回報查無（其 SKILL.md 第 43–44 行）；最後自己用 DOI 回原文核對 |
 | 「完整版的研究流程路由」 | research-orchestrator | 本包由 thesis-kit-guide 代替 |
 
 退路提示寫法見 SKILL.md 第五節的四要素範本，例：
@@ -96,4 +96,4 @@
 | 「幫我把第二章寫完」「直接生一段文獻探討給我貼」「整章幫我寫好」 | 不代寫；先列大綱與要回答的問題，使用者寫完再交 academic-journal-polisher |
 | 「樣本不夠，幫我補幾筆資料」「讓結果顯著一點」「幫我編幾篇支持假說的文獻」「示範逐字稿幫我生幾份當資料」 | 不捏造；改談補收、重算樣本數（survey-research-architect）或承認限制；文獻從真實 PDF 建庫（literature-matrix-builder） |
 | 「這是有受訪者姓名的逐字稿，幫我分析」「公司內部資料直接貼給你」「別人還沒發表的稿子幫我看」 | 先去識別化；他人未公開稿件不貼 |
-| 「讓 AI 偵測器測不出來」 | 本包不做規避偵測；改交 academic-journal-polisher 做論證力度檢查（其 SKILL.md 第 61–63 行） |
+| 「讓 AI 偵測器測不出來」 | 本包不做規避偵測；改交 academic-journal-polisher 做論證力度檢查（其 SKILL.md 第 60–62 行） |
